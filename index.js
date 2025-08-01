@@ -1,0 +1,14 @@
+import{a as q,S as B,i}from"./assets/vendor-5YrzWRhu.js";(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const e of document.querySelectorAll('link[rel="modulepreload"]'))s(e);new MutationObserver(e=>{for(const o of e)if(o.type==="childList")for(const a of o.addedNodes)a.tagName==="LINK"&&a.rel==="modulepreload"&&s(a)}).observe(document,{childList:!0,subtree:!0});function n(e){const o={};return e.integrity&&(o.integrity=e.integrity),e.referrerPolicy&&(o.referrerPolicy=e.referrerPolicy),e.crossOrigin==="use-credentials"?o.credentials="include":e.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function s(e){if(e.ep)return;e.ep=!0;const o=n(e);fetch(e.href,o)}})();const E="https://pixabay.com/api/",M="51524426-5f5867281f4474c06ca0f1208";async function m(r,t=1){const n={key:M,q:r,image_type:"photo",orientation:"horizontal",safesearch:!0,per_page:15,page:t};return(await q.get(E,{params:n})).data}const p=document.querySelector(".gallery"),h=document.querySelector(".loader"),y=document.querySelector(".load-more"),P=new B(".gallery a",{captionsData:"alt",captionDelay:250});function g(r){const t=r.map(({webformatURL:n,largeImageURL:s,tags:e,likes:o,views:a,comments:v,downloads:w})=>`
+    <li class="gallery-item">
+      <a href="${s}">
+        <img src="${n}" alt="${e}" />
+      </a>
+      <div class="info">
+        <p><span>Likes</span> <br> ${o}</p>
+        <p><span>Vievs</span> <br> ${a}</p>
+        <p><span>Comments</span> <br> ${v}</p>
+        <p><span>Downloads</span> <br> ${w}</p>
+      </div>
+    </li>
+  `).join("");p.insertAdjacentHTML("beforeend",t),P.refresh()}function $(){p.innerHTML=""}function L(){h.classList.remove("is-hidden")}function b(){h.classList.add("is-hidden")}function S(){y.classList.remove("hidden")}function d(){y.classList.add("hidden")}const O=document.querySelector(".form"),x=document.querySelector(".load-more");let l="",u=1,f=0,c=0;O.addEventListener("submit",A);x.addEventListener("click",D);async function A(r){if(r.preventDefault(),l=r.target.elements["search-text"].value.trim(),!l){i.warning({message:"Please enter a search query!"});return}u=1,c=0,$(),d(),L();try{const t=await m(l,u);if(f=t.totalHits,c=t.hits.length,!t.hits.length){i.error({message:"Sorry, there are no images matching your search query. Please try again!"});return}g(t.hits),c<f?S():d()}catch{i.error({message:"Something went wrong!"})}finally{b()}}async function D(){u+=1,L(),d();try{const r=await m(l,u);g(r.hits),c+=r.hits.length,H(),c>=f?(i.info({message:"We're sorry, but you've reached the end of search results."}),d()):S()}catch{i.error({message:"Error loading more images."})}finally{b()}}function H(){const r=document.querySelector(".gallery-item");if(!r)return;const{height:t}=r.getBoundingClientRect();window.scrollBy({top:t*3,behavior:"smooth"})}
+//# sourceMappingURL=index.js.map
